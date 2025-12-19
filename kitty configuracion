@@ -1,0 +1,108 @@
+cat > ~/.config/kitty/kitty.conf << 'EOF'
+# ====================
+# CONFIGURACIÓN KITTY
+# ====================
+
+# ---- APARIENCIA ----
+# Tema Sakura Night (si lo tienes)
+include themes/Sakura-Night.conf
+
+# Fuente
+font_family JetBrainsMono Nerd Font
+font_size 12.5
+
+# Transparencia
+background_opacity 0.85
+dynamic_background_opacity yes
+
+# ---- VENTANA ----
+# Iniciar maximizada
+startup_mode maximized
+
+# Padding
+window_padding_width 10
+window_margin_width 0
+
+# Sin bordes
+hide_window_decorations titlebar-only
+draw_minimal_borders yes
+
+# ---- CURSOR ----
+# Efecto teletransporte
+cursor_shape beam
+cursor_beam_thickness 2.0
+cursor_blink_interval 0.25
+shell_integration no-cursor
+
+# Sin animación suave del cursor
+cursor_stop_blinking_after 0
+
+# ---- SONIDOS ----
+# Silenciar todo
+enable_audio_bell no
+visual_bell_duration 0.0
+bell_on_tab ""
+
+# ---- DESEMPEÑO ----
+sync_to_monitor yes
+repaint_delay 10
+input_delay 3
+
+# ---- SCROLL ----
+scrollback_lines 5000
+wheel_scroll_multiplier 8.0
+touch_scroll_multiplier 3.0
+
+# ---- TABS ----
+tab_bar_edge bottom
+tab_bar_style powerline
+active_tab_font_style bold
+
+# ---- COPIA/ PEGA ----
+copy_on_select yes
+strip_trailing_spaces smart
+
+# ---- URLs ----
+url_style curly
+open_url_with default
+url_prefixes http https file ftp
+
+# ---- KEYBINDS ----
+# Pestañas
+map ctrl+shift+t new_tab
+map ctrl+shift+w close_tab
+map ctrl+tab next_tab
+map ctrl+shift+tab previous_tab
+
+# Ventanas
+map ctrl+shift+n new_os_window
+map ctrl+shift+enter launch --cwd=current
+map ctrl+shift+f toggle_fullscreen
+
+# Copiar/Pegar
+map ctrl+shift+c copy_to_clipboard
+map ctrl+shift+v paste_from_clipboard
+
+# Tamaño de fuente
+map ctrl+plus change_font_size all +2.0
+map ctrl+minus change_font_size all -2.0
+map ctrl+0 change_font_size all 0
+
+# Transparencia
+map ctrl+shift+u change_background_opacity all +0.05
+map ctrl+shift+o change_background_opacity all -0.05
+
+# Recargar configuración
+map ctrl+shift+r reload_config
+
+# ---- TERMINAL ----
+term xterm-kitty
+shell zsh
+close_on_child_death no
+allow_remote_control yes
+
+# ---- MOUSE ----
+mouse_hide_wait 0
+focus_follows_mouse no
+EOF
+
